@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        input, select {
+            width: 250px;
+            padding: 5px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<center>
+<h1>Student Management System</h1>
+</center>
+
+<input type="number" id="id" placeholder="Student ID"><br>
+<input type="number" id="roll" placeholder="Roll Number"><br>
+<input type="text" id="name" placeholder="Student Name"><br>
+<input type="number" id="age" placeholder="Age"><br>
+<input type="text" id="father" placeholder="Father Name"><br>
+<input type="text" id="mother" placeholder="Mother Name"><br>
+<input type="text" id="blood" placeholder="Blood Group"><br>
+<input type="text" id="phone" placeholder="Phone Number"><br>
+<input type="text" id="department" placeholder="Department"><br>
+<input type="text" id="section" placeholder="Section"><br>
+<input type="text" id="address" placeholder="Address"><br>
+
+<select id="language">
+    <option>Tamil</option>
+    <option>English</option>
+    <option>Hindi</option>
+    <option>French</option>
+</select>
+<br>
+
+<button onclick="addStudent()">Add Student</button>
+
+<table id="studentTable">
+    <tr>
+        <th>ID</th>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Department</th>
+        <th>Language</th>
+    </tr>
+</table>
+
+<script>
+function addStudent() {
+
+    let id = document.getElementById("id").value;
+    let roll = document.getElementById("roll").value;
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let department = document.getElementById("department").value;
+    let language = document.getElementById("language").value;
+
+    let table = document.getElementById("studentTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = id;
+    row.insertCell(1).innerHTML = roll;
+    row.insertCell(2).innerHTML = name;
+    row.insertCell(3).innerHTML = age;
+    row.insertCell(4).innerHTML = department;
+    row.insertCell(5).innerHTML = language;
+
+    document.querySelectorAll("input").forEach(input => input.value = "");
+}
+</script>
+
+</body>
+</html>
